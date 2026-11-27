@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#315f83">
+  <meta name="description" content="Amâncio News — informação, cultura e vida escolar em uma nova edição.">
+  <title>Amâncio News — O jornal da nossa escola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Pular para o conteúdo</a>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <p id="today">Jornal escolar • Informação e comunidade</p>
+      <p class="edition">Edição digital · Nº 01</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="masthead">
+      <p class="masthead-kicker">O jornal da nossa comunidade</p>
+      <a class="brand" href="#" aria-label="Amâncio News, página inicial">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <h1>Amâncio <span class="brand-news">News</span></h1>
+      </a>
+      <p class="masthead-tagline">Ideias, histórias e notícias feitas na escola e para a escola.</p>
+    </div>
+    <div class="nav-shell">
+      <nav class="wrap nav-inner" aria-label="Navegação principal">
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <div class="nav-links" id="navLinks">
+          <a href="#inicio" data-filter="todas" aria-current="page">Início</a>
+          <a href="#noticias" data-filter="escola">Nossa escola</a>
+          <a href="#noticias" data-filter="cultura">Cultura</a>
+          <a href="#agenda" data-filter="todas">Agenda</a>
+        </div>
+        <div class="nav-tools">
+          <input class="search-box" id="searchInput" type="search" placeholder="Buscar notícia..." aria-label="Buscar notícia">
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="ticker" aria-label="Destaque">
+      <span class="ticker-label">Em destaque</span>
+      <p>Um espaço para dar voz às ideias, aos talentos e às boas histórias da nossa escola.</p>
+    </div>
+  </div>
+
+  <main class="wrap" id="inicio">
+    <div class="news-layout">
+      <section id="noticias" aria-labelledby="recentes-title">
+        <h2 class="section-heading" id="recentes-title">Mais notícias <span id="categoryLabel">• leia e descubra</span></h2>
+        <div class="news-grid" id="newsGrid">
+          <article class="news-card" data-searchable data-category="cultura">
+            <a class="story-link" href="noticias/index.html?artigo=consciencia-negra">
+              <div class="card-image consciencia" role="img" aria-label="Painel da Escola Amâncio para a Consciência Negra"></div>
+              <span class="category">Cultura</span>
+              <h3>Dia da Consciência Negra e Feira de Ciências: dois dias de cultura e conhecimento na Escola Amâncio Juvêncio da Fonseca</h3>
+              <p>Escola Amâncio Juvêncio da Fonseca promoveu apresentações, teatro e representações de personalidades negras.</p>
+              <span class="read-more">Ler notícia →</span>
+            </a>
+          </article>
+          <article class="news-card" data-searchable data-category="cultura">
+            <a class="story-link" href="noticias/index.html?artigo=cultura-destaques">
+              <div class="card-image cultura-destaques" role="img" aria-label="Pôster de Jogos Vorazes: Amanhecer na Colheita"></div>
+              <span class="category">Cultura</span>
+              <h3>Entre telas, sons e páginas: o que está em destaque?</h3>
+              <p>Música, cinema e literatura: conheça os destaques culturais desta edição.</p>
+              <span class="read-more">Ler notícia →</span>
+            </a>
+          </article>
+          <article class="news-card" data-searchable data-category="cultura">
+            <a class="story-link" href="noticias/index.html?artigo=racismo-preconceito">
+              <div class="card-image racismo-preconceito" role="img" aria-label="Punhos levantados representando resistência contra o racismo"></div>
+              <span class="category">Opinião</span>
+              <h3>Racismo e preconceito</h3>
+              <p>Combater o preconceito exige olhar além da boa intenção e transformar discurso em práticas concretas.</p>
+              <span class="read-more">Ler artigo →</span>
+            </a>
+          </article>
+          <article class="news-card" data-searchable data-category="escola">
+            <a class="story-link" href="noticias/index.html?artigo=entrevistas-professores">
+              <div class="card-image entrevistas-professores" role="img" aria-label="Capa da entrevista com os professores Márcio e Bruno"></div>
+              <span class="category">Entrevistas</span>
+              <h3>Entrevistas com os professores Márcio e Bruno</h3>
+              <p>Consciência Negra, antirracismo e Feira de Ciências nas entrevistas com os professores.</p>
+              <span class="read-more">Ler entrevista →</span>
+            </a>
+          </article>
+          <p class="no-results" id="noResults">Nenhuma notícia encontrada. Tente outra palavra.</p>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="sidebar-block" id="agenda">
+          <h2 class="sidebar-title">Agenda da escola</h2>
+          <article class="event">
+            <div class="event-date"><strong>—</strong><span>Em breve</span></div>
+            <div><h4>Próximos encontros</h4><p>Espaço para divulgar atividades e eventos da escola.</p></div>
+          </article>
+          <article class="event">
+            <div class="event-date"><strong>★</strong><span>Participe</span></div>
+            <div><h4>Tem uma novidade?</h4><p>Envie uma sugestão para a equipe do jornal.</p></div>
+          </article>
+        </section>
+        <section class="sidebar-block">
+          <h2 class="sidebar-title">Nossa ideia</h2>
+          <div class="quote-box">
+            <blockquote>“Toda voz tem uma história. Todo mundo pode fazer parte da notícia.”</blockquote>
+            <p>Manifesto Amâncio News</p>
+          </div>
+        </section>
+        <section class="sidebar-block newsletter">
+          <h3>Receba novidades</h3>
+          <p>Deixe seu e-mail para acompanhar as próximas edições.</p>
+          <form id="newsletterForm">
+            <input id="emailInput" type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required>
+            <button type="submit">Quero</button>
+          </form>
+          <p class="newsletter-status" id="newsletterStatus" aria-live="polite"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <a class="footer-brand" href="#inicio">Amâncio <span>News</span></a>
+        <p>Um jornal escolar feito com curiosidade e colaboração.</p>
+      </div>
+      <div class="footer-note">
+        <p>© <span id="year"></span> Amâncio News</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
