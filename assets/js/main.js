@@ -1,16 +1,18 @@
 const today = new Date();
+const editionDate = new Date(2026, 10, 27);
 const todayElement = document.getElementById("today");
 const yearElement = document.getElementById("year");
 if (todayElement) {
   todayElement.textContent = new Intl.DateTimeFormat("pt-BR", {
     weekday: "long", day: "numeric", month: "long", year: "numeric"
-  }).format(today);
+  }).format(editionDate);
 }
 if (yearElement) yearElement.textContent = today.getFullYear();
 
 const categoryNames = {
   escola: "Nossa escola",
-  cultura: "Cultura"
+  cultura: "Cultura",
+  "meio-ambiente": "Meio ambiente"
 };
 const searchInput = document.getElementById("searchInput");
 const noResults = document.getElementById("noResults");
@@ -48,7 +50,13 @@ function applyFilters() {
     );
   }
   if (newsLayout) newsLayout.classList.toggle("category-filtered", activeCategory !== "todas");
-  if (newsGrid) newsGrid.classList.toggle("single-result", visibleNewsCount === 1);
+  if (newsGrid) {
+    newsGrid.classList.toggle("single-result", visibleNewsCount === 1);
+    newsGrid.classList.toggle(
+      "balanced-grid",
+      activeCategory === "todas" && query.length === 0 && visibleNewsCount === 5
+    );
+  }
   if (categoryLabel) {
     categoryLabel.textContent = activeCategory === "todas"
       ? "• leia e descubra"
@@ -161,7 +169,7 @@ const stories = {
       "A programação contou com apresentações, peças teatrais e representações de figuras importantes da cultura negra.",
       "Estudantes participaram das encenações, representando personalidades negras, com a organização e o apoio dos professores.",
       {
-        src: "../assets/images/mural-cultura-negra.jpg",
+        src: "../assets/images/escola/mural-cultura-negra.jpg",
         alt: "Mural com ilustrações e referências à cultura negra",
         caption: "Escola Amâncio — painel e trabalhos sobre cultura e representatividade negra."
       },
@@ -178,14 +186,14 @@ const stories = {
       "A celebração também contou com a presença de Rose Viola, candidata a vereadora em Claro dos Poções (MG). Eventos como esse lembram que todas as pessoas têm cultura, história e direito ao respeito. A escola encerrou a noite destacando o conhecimento como uma forma de combater o preconceito.",
       "Na quinta-feira, 19/11, aconteceu a feira de ciências Expomâncio, no turno da manhã. Estudantes de todas as séries apresentaram maquetes funcionais para alunos e familiares.",
       {
-        src: "../assets/images/ciencia-forense.jpg",
+        src: "../assets/images/escola/ciencia-forense.jpg",
         alt: "Projeto de Ciência Forense exposto em uma feira escolar",
-        caption: "Escola Amâncio — exposição de um projeto de Ciência Forense na Expomâncio."
+        caption: "Escola Amâncio — demonstração de circuito e projeto tecnológico na Expomâncio."
       },
       {
-        src: "../assets/images/maquete-expomancio.jpg",
-        alt: "Maquete funcional amarela apresentada por estudantes",
-        caption: "Escola Amâncio — maquete funcional apresentada na Feira de Ciências Expomâncio."
+        src: "../assets/images/escola/maquete-expomancio.jpg",
+        alt: "Robô Wall-E apresentado por estudantes na Feira de Ciências",
+        caption: "Robô Wall-E apresentado na Feira de Ciências Expomâncio."
       },
       {
         quote: "O que mais me chamou atenção foi a criatividade dos alunos, a responsabilidade de fazer um bom trabalho e entregar algo bem feito",
@@ -197,9 +205,9 @@ const stories = {
         caption: "Registro da fala da professora Thamires durante a Feira de Ciências Expomâncio."
       },
       {
-        src: "../assets/images/projeto-robotica.jpg",
+        src: "../assets/images/escola/projeto-robotica.jpg",
         alt: "Circuito eletrônico de um projeto escolar",
-        caption: "Escola Amâncio — demonstração de circuito e projeto tecnológico na Expomâncio."
+        caption: "Escola Amâncio — exposição de um projeto de Ciência Forense na Expomâncio."
       },
       "A feira terminou com agradecimentos aos professores que orientaram os trabalhos, aos alunos que se dedicaram às apresentações e à comunidade que prestigiou o evento. A escola já espera a próxima edição, com novos projetos e descobertas."
     ]
@@ -214,7 +222,7 @@ const stories = {
     paragraphs: [
       { heading: "Entrevista com o professor Márcio" },
       {
-        src: "../assets/images/professor-marcio-recortado.jpeg",
+        src: "../assets/images/escola/professor-marcio-recortado.jpeg",
         alt: "Professor Márcio",
         caption: "Professor Márcio — entrevista sobre o evento da Consciência Negra."
       },
@@ -245,7 +253,7 @@ const stories = {
       "Nada, eu que agradeço pelo convite. É sempre importante, como falava ontem no palco lá, numa sociedade racista como a nossa, infelizmente, não basta não ser racista, nós temos que ser, cada dia, antirracistas. Muito obrigado.",
       { heading: "Entrevista com o professor Bruno" },
       {
-        src: "../assets/images/professor-bruno.jpeg",
+        src: "../assets/images/escola/professor-bruno.jpeg",
         alt: "Professor Bruno",
         caption: "Professor Bruno — entrevista sobre a Feira de Ciências."
       },
@@ -290,7 +298,7 @@ const stories = {
       { heading: "Música em destaque" },
       { subheading: "Sinais de Fogo — Preta Gil" },
       {
-        src: "../assets/images/sinais-de-fogo-preta-gil.jpeg",
+        src: "../assets/images/cultura/sinais-de-fogo-preta-gil.jpeg",
         alt: "Arte da música Sinais de Fogo por Preta Gil",
         caption: "Sinais de Fogo — música interpretada por Preta Gil."
       },
@@ -300,7 +308,7 @@ const stories = {
       { heading: "Cinema em destaque" },
       { subheading: "Jogos Vorazes: Amanhecer na Colheita" },
       {
-        src: "../assets/images/jogos-vorazes-amanhecer-na-colheita.jpeg",
+        src: "../assets/images/cultura/jogos-vorazes-amanhecer-na-colheita.jpeg",
         alt: "Pôster de Jogos Vorazes: Amanhecer na Colheita",
         caption: "Jogos Vorazes: Amanhecer na Colheita — pôster do filme."
       },
@@ -311,13 +319,13 @@ const stories = {
       { heading: "Literatura em destaque" },
       { subheading: "Verity — Colleen Hoover" },
       {
-        src: "../assets/images/verity-filme.jpeg",
+        src: "../assets/images/cultura/verity-filme.jpeg",
         alt: "Pôster do filme Verity",
         caption: "Verity — pôster da adaptação para o cinema."
       },
       "Verity é um livro de suspense psicológico que conquistou muitos leitores. A história acompanha Lowen Ashleigh, uma escritora contratada para terminar uma série de livros de uma autora famosa. Durante seu trabalho, ela encontra um manuscrito que revela segredos misteriosos sobre o passado dessa escritora.",
       {
-        src: "../assets/images/verity-livro.jpeg",
+        src: "../assets/images/cultura/verity-livro.jpeg",
         alt: "Capa do livro Verity de Colleen Hoover",
         caption: "Verity — livro de suspense psicológico escrito por Colleen Hoover."
       },
@@ -377,6 +385,79 @@ const stories = {
       },
       { heading: "Cultura que atravessa gerações" },
       "A música, o cinema e a literatura mostram como a cultura está sempre se transformando. Algumas produções conquistam o público por seus lançamentos, enquanto outras voltam a ganhar destaque depois de muitos anos. Com a influência das redes sociais, a arte alcança novas gerações e continua fazendo parte do cotidiano das pessoas."
+    ]
+  },
+  "queimadas-cerrado": {
+    category: "Meio ambiente",
+    title: "Quando o Cerrado pega fogo: as queimadas que sufocam Claro dos Poções",
+    lead: "Com seca prolongada e vegetação seca, focos de incêndio se espalham pela zona rural e chegam perto das casas, prejudicando a saúde, os animais e a produção no campo.",
+    image: "queimadas-cerrado",
+    imageCaption: "Reportagem sobre os impactos das queimadas no Cerrado e em Claro dos Poções (MG).",
+    byline: "Reportagem: Meio Ambiente · Claro dos Poções (MG)",
+    paragraphs: [
+      { heading: "O fogo se espalha pela região" },
+      "Basta um vento mais forte, um lote sujo ou uma bituca de cigarro jogada na beira da estrada para o fogo começar. Em Claro dos Poções, no Norte de Minas, as queimadas voltaram a fazer parte da rotina dos moradores, principalmente nos meses mais secos do ano.",
+      {
+        src: "../assets/images/meio-ambiente/queimada-claro-01.jpeg",
+        alt: "Fogo e fumaça atrás de árvores durante a noite",
+        caption: "Foco de incêndio noturno próximo a uma área com árvores."
+      },
+      "A cidade está em uma região de Cerrado, um bioma que até convive com o fogo, mas não na quantidade e na frequência que têm acontecido agora. Com a falta de chuva, o mato seco vira combustível. Qualquer faísca pode se transformar em um incêndio grande em poucos minutos.",
+      "O problema não é só da zona rural. A fumaça invade a cidade, entra nas casas, fecha o céu e deixa o ar pesado. Quem tem asma ou bronquite, pessoas idosas e crianças pequenas sofrem ainda mais. Muita gente relata tosse, ardência nos olhos, dor de cabeça e dificuldade para respirar nos dias de queimada.",
+      {
+        src: "../assets/images/meio-ambiente/queimada-claro-02.jpeg",
+        alt: "Chamas altas e fumaça iluminando o céu atrás de árvores",
+        caption: "A fumaça e as chamas podem se espalhar e atingir áreas próximas."
+      },
+      { heading: "Seca agrava tudo" },
+      "Claro dos Poções está entre os municípios mineiros que tiveram situação de emergência decretada por causa da seca. O Governo de Minas decretou emergência em mais de 80 cidades do Norte de Minas por causa do esgotamento das reservas de água.",
+      "A lista inclui Claro dos Poções e cidades vizinhas como Bocaiúva, Engenheiro Navarro, Francisco Dumont e Montes Claros. O Norte de Minas também está entre as regiões com maior risco de estiagem prolongada e queimadas. A previsão citada para o período entre a primavera e o verão de 2026/2027 é de intensificação do El Niño.",
+      { callout: "Menos chuva + calor + mato seco", text: "A combinação dessas condições aumenta o risco de fogo." },
+      { heading: "Por que as queimadas acontecem?" },
+      "Nem todo incêndio é natural. Muitos começam por ação humana:",
+      {
+        list: [
+          "Limpeza de lote e de pasto com fogo.",
+          "Queima de lixo em quintal.",
+          "Ponta de cigarro jogada na estrada.",
+          "Queimada para abrir área para plantar."
+        ]
+      },
+      "O fogo não obedece a limites. Ele passa de um terreno para o outro, mata plantas e animais, destrói cercas, prejudica a roça e pode chegar perto das casas.",
+      {
+        src: "../assets/images/meio-ambiente/queimada-claro-03.jpeg",
+        alt: "Incêndio avançando atrás de árvores perto de construções",
+        caption: "Incêndio próximo a construções e à vegetação."
+      },
+      "Além disso, a queimada empobrece o solo. Na hora parece que “limpou”, mas depois a terra fica mais fraca, a água da chuva não entra direito e a produção cai.",
+      { heading: "O que dizem os moradores" },
+      {
+        quote: "Quando começa a queimada, a gente não consegue nem abrir a janela de casa. A fumaça toma conta de tudo e a noite fica difícil de dormir.",
+        attribution: "Moradora de Claro dos Poções"
+      },
+      {
+        quote: "Já perdi pasto por causa de fogo que veio de outro terreno. O prejuízo é grande e ninguém paga.",
+        attribution: "Produtor rural da região"
+      },
+      { heading: "Queimada é crime?" },
+      "Colocar fogo em mata, lote ou vegetação sem autorização é crime ambiental e pode gerar multa e até prisão. Em caso de incêndio, ligue para o Corpo de Bombeiros pelo 193 e para a Defesa Civil.",
+      "Para se proteger em dias de fumaça, o ideal é fechar as janelas, beber bastante água, evitar atividade física ao ar livre e usar máscara se precisar sair.",
+      { heading: "O que pode ser feito?" },
+      "A solução não depende só da prefeitura. Depende de todo mundo:",
+      {
+        list: [
+          "Não colocar fogo em lixo, lote ou mato.",
+          "Limpar o lote com roçadeira, sem queimar.",
+          "Denunciar quem coloca fogo.",
+          "Fazer campanhas e mutirões de conscientização nas escolas.",
+          "Fazer aceiros na zona rural — faixas sem mato que ajudam a impedir o fogo de passar."
+        ],
+        ordered: true
+      },
+      { heading: "Preservar o Cerrado é cuidar da comunidade" },
+      "As queimadas em Claro dos Poções não são um acidente: são resultado da seca, do calor e, principalmente, da falta de cuidado com o fogo.",
+      "Enquanto cada um continuar achando que “é só uma queimadinha”, o Cerrado vai continuar pegando fogo, o ar vai continuar pesado e quem vai pagar a conta é a própria população.",
+      "Preservar o meio ambiente aqui não é uma coisa distante. É cuidar do ar que a gente respira, da água que a gente bebe e da terra que sustenta as famílias da cidade."
     ]
   },
   arte: {
