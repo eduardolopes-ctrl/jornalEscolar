@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#315f83">
+  <meta name="description" content="Leia as notícias do Amâncio News, o jornal da nossa escola.">
+  <title>Notícia — Amâncio News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#articleDetail">Pular para a notícia</a>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <p id="today">sexta-feira, 27 de novembro de 2026</p>
+      <p class="edition">Edição digital · Nº 01</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="masthead">
+      <p class="masthead-kicker">O jornal da nossa comunidade</p>
+      <a class="brand" href="../index.html" aria-label="Voltar ao Amâncio News">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <h1>Amâncio <span class="brand-news">News</span></h1>
+      </a>
+      <p class="masthead-tagline">Ideias, histórias e notícias feitas na escola e para a escola.</p>
+    </div>
+    <div class="nav-shell">
+      <nav class="wrap nav-inner article-nav" aria-label="Navegação principal">
+        <a class="back-home" href="../index.html">← Voltar ao jornal</a>
+        <a class="back-home" href="../index.html#agenda">Agenda da escola</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-page">
+    <a class="back-home article-back" href="../index.html">← Todas as notícias</a>
+    <article class="article-detail" id="articleDetail">
+      <div class="article-image" id="articleImage" role="img"></div>
+      <p class="article-cover-caption" id="articleImageCaption"></p>
+      <div class="article-content">
+        <span class="category" id="articleCategory"></span>
+        <h2 id="articleTitle">Carregando notícia...</h2>
+        <p class="article-lead" id="articleLead"></p>
+        <p class="byline article-byline" id="articleByline"></p>
+        <div class="article-body" id="articleBody"></div>
+        <a class="back-home article-back-bottom" href="../index.html">← Voltar para a página inicial</a>
+      </div>
+    </article>
+    <section class="article-not-found" id="articleNotFound" hidden>
+      <h2>Notícia não encontrada</h2>
+      <p>Este link pode estar desatualizado. Volte à página inicial para escolher outra notícia.</p>
+      <a class="read-more" href="../index.html">Ir para o jornal →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <a class="footer-brand" href="../index.html">Amâncio <span>News</span></a>
+        <p>Um jornal escolar feito com curiosidade e colaboração.</p>
+      </div>
+      <div class="footer-note">
+        <p>© <span id="year"></span> Amâncio News</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
